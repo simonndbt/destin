@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Destin</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ecran titre -->
+  <section id="screen-title" class="screen active">
+    <div class="title-wrap">
+      <p class="kicker">Simulateur de vie</p>
+      <h1 class="logo">DESTIN</h1>
+      <p class="tagline">Une naissance au hasard. Quatre-vingts ans de conneries.<br>Voyons ce que tu en fais.</p>
+      <div class="title-actions">
+        <button class="btn btn-primary" id="btn-new">Nouvelle vie</button>
+        <button class="btn btn-ghost" id="btn-continue">Reprendre</button>
+      </div>
+      <p class="version">prototype local</p>
+    </div>
+  </section>
+
+  <!-- ecran creation -->
+  <section id="screen-create" class="screen">
+    <div class="create-wrap">
+      <h2 class="section-title">Ta naissance</h2>
+      <p class="muted">Tu ne choisis ni ta famille ni ton pays. Comme dans la vraie vie.</p>
+
+      <div class="field">
+        <label for="input-name">Prénom</label>
+        <div class="row">
+          <input type="text" id="input-name" maxlength="18" placeholder="Laisse vide pour tirer au sort">
+          <button class="btn btn-small" id="btn-reroll-name">Tirer</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Genre</label>
+        <div class="chips" id="gender-chips">
+          <button class="chip active" data-gender="f">Fille</button>
+          <button class="chip" data-gender="m">Garçon</button>
+          <button class="chip" data-gender="x">Au hasard</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Difficulté</label>
+        <div class="chips" id="diff-chips">
+          <button class="chip" data-diff="easy">Douce</button>
+          <button class="chip active" data-diff="normal">Réaliste</button>
+          <button class="chip" data-diff="hard">Cruelle</button>
+        </div>
+        <p class="hint" id="diff-hint">Le monde ne te fait pas de cadeau, mais il ne t'en veut pas non plus.</p>
+      </div>
+
+      <div id="birth-preview" class="birth-card"></div>
+
+      <div class="create-actions">
+        <button class="btn btn-ghost btn-small" id="btn-reroll-birth">Retirer une naissance</button>
+        <button class="btn btn-primary" id="btn-start">Commencer</button>
+      </div>
+      <button class="link-back" id="btn-back-title">Retour</button>
+    </div>
+  </section>
+
+  <!-- ecran jeu -->
+  <section id="screen-game" class="screen">
+
+    <header class="hud">
+      <div class="hud-top">
+        <div class="identity">
+          <span class="hud-name" id="hud-name">-</span>
+          <span class="hud-sub" id="hud-sub">-</span>
+        </div>
+        <button class="icon-btn" id="btn-menu" aria-label="Menu">Menu</button>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="hud-money">
+        <span id="hud-money">0 €</span>
+        <span class="hud-job" id="hud-job">Sans emploi</span>
+      </div>
+    </header>
+
+    <main class="feed" id="feed"></main>
+
+    <div class="event-dock" id="event-dock"></div>
+
+    <nav class="actionbar" id="actionbar">
+      <button class="act" data-panel="ecole">Études</button>
+      <button class="act" data-panel="travail">Travail</button>
+      <button class="act" data-panel="relations">Relations</button>
+      <button class="act" data-panel="activites">Activités</button>
+      <button class="act" data-panel="argent">Argent</button>
+      <button class="act act-primary" id="btn-ageup">+1 an</button>
+    </nav>
+  </section>
+
+  <!-- ecran fin -->
+  <section id="screen-end" class="screen">
+    <div class="end-wrap" id="end-wrap"></div>
+  </section>
+
+</div>
+
+<!-- panneau modal -->
+<div class="sheet-backdrop" id="sheet-backdrop">
+  <div class="sheet" id="sheet">
+    <div class="sheet-head">
+      <h3 id="sheet-title">-</h3>
+      <button class="icon-btn" id="sheet-close">Fermer</button>
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="content.js"></script>
+<script src="content-arcs.js"></script>
+<script src="content-carrieres.js"></script>
+<script src="content-ages.js"></script>
+<script src="content-sports.js"></script>
+<script src="oracle.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
